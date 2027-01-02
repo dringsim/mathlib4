@@ -155,11 +155,13 @@ theorem subsingleton_iff_isEmpty_or_unique (α : Sort u) :
 variable {α : Sort*}
 
 @[push]
-theorem Prod.default_def {α β} [Unique α] [Unique β] : (default : (α × β)) = ⟨default, default⟩ :=
+theorem Prod.default_def {α β} [Inhabited α] [Inhabited β] :
+    (default : (α × β)) = ⟨default, default⟩ :=
   rfl
 
 @[push]
-theorem PProd.default_def {α β} [Unique α] [Unique β] : (default : (α ×' β)) = ⟨default, default⟩ :=
+theorem PProd.default_def {α β} [Inhabited α] [Inhabited β] :
+    (default : (α ×' β)) = ⟨default, default⟩ :=
   rfl
 
 instance Prod.unique {α β} [Unique α] [Unique β] : Unique (α × β) where
