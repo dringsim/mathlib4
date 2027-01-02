@@ -6,6 +6,7 @@ Authors: Johan Commelin
 module
 
 public import Mathlib.Basic.IsEmpty.Defs
+public import Mathlib.Data.Sigma.Basic
 public import Mathlib.Logic.Function.Basic
 public import Mathlib.Tactic.Inhabit
 
@@ -213,6 +214,14 @@ instance PSum.uniqueInl {α β} [Unique α] [IsEmpty β] : Unique (α ⊕' β) w
 instance PSum.uniqueInr {α β} [IsEmpty α] [Unique β] : Unique (α ⊕' β) where
   default := .inr default
   uniq := PSum.rec isEmptyElim (fun _ ↦ by congr; exact (Unique.eq_default _))
+
+instance Sigma.unique {α : Type*} {β : α → Type*} [Unique α] [Unique (β default)] :
+    Unique (Sigma β) where
+  uniq := fun x ↦ Sigma.eq (Unique.eq_default x.1) (by simp [Unique.eq_default])
+
+instance PSigma.unique {α : Sort*} {β : α → Sort*} [Unique α] [Unique (β default)] :
+    Unique (PSigma β) where
+  uniq := fun x ↦ PSigma.eq (Unique.eq_default x.1) (by simp [Unique.eq_default])
 
 namespace Function
 
