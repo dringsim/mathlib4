@@ -64,3 +64,14 @@ instance fintypeArrowOfEncodable {α β : Type*} [Encodable α] [Fintype α] [En
   ofEquiv (Fin (Fintype.card α) → β) <| Equiv.arrowCongr fintypeEquivFin (Equiv.refl _)
 
 end Encodable
+
+/-- When `α` is finite and all `π a` are countable, `Π a, π a` is countable too. -/
+instance Pi.countable {α : Sort*} {π : α → Sort*} [Finite α] [∀ a, Countable (π a)] :
+    Countable (∀ a, π a) := by
+  classical
+  have := Fintype.ofFinite (PLift α)
+  have := fun a => Encodable.ofCountable (PLift (π a))
+  have := (Encodable.fintypePi (PLift α) (fun a ↦ PLift (π (Equiv.plift a)))).out
+  exact
+    Countable.of_equiv (∀ a : PLift α, PLift (π (Equiv.plift a)))
+      (Equiv.piCongr Equiv.plift fun _ => Equiv.plift)
